@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<meta name="description" content="{{ desc }}">
+<meta name="theme-color" content="#1560c8">
+<link rel="icon" type="image/png" href="{{ root }}static/img/favicon-64.png">
+<link rel="apple-touch-icon" href="{{ root }}static/img/apple-touch-icon.png"><text y=%27.9em%27 font-size=%2790%27>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ root }}static/style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body id="top">
+{% block splash %}{% endblock %}
+
+<div class="topbar"><div class="c">
+  <div class="tb-l">
+    <a href="tel:{{ site.phone_tel }}">📞 {{ site.phone_display }}</a>
+    <span>🕒 Open daily {{ site.hours }}</span>
+    <span class="hide-s">📍 {{ site.address }}</span>
+  </div>
+  {% if site.report_url %}<a class="tb-btn" href="{{ site.report_url }}" target="_blank" rel="noopener">Online Report</a>{% endif %}
+</div></div>
+
+<header class="nav"><div class="c nav-in">
+  <a class="brand" href="#top" aria-label="{{ site.name }} – home"><img src="{{ root }}static/img/logo.png" alt="{{ site.name }}" width="190" height="59"></a>
+  <button id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+  <nav id="menu">
+    <a href="#top">Home</a>
+    <div class="dd"><a href="#categories">Tests by Organ ▾</a>
+      <div class="sub">{% for c in cats %}<a href="#popular" data-cat="{{ c.id }}" data-label="{{ c.name }}">{{ c.icon }} {{ c.name }}</a>{% endfor %}</div></div>
+    <a href="#popular">Popular Tests</a>
+    <a href="#packages">Health Packages</a>
+    <a href="#about">About</a>
+    <a href="#appointment">Contact</a>
+    <button class="btn sm" data-book="">Book a Test</button>
+  </nav>
+</div></header>
+
+<main>{% block content %}{% endblock %}</main>
+
+<footer id="contact"><div class="c foot">
+  <div class="fcol">
+    <a class="brand w" href="#top" aria-label="{{ site.name }} – home"><img src="{{ root }}static/img/logo-white.png" alt="{{ site.name }}" width="210" height="65"></a>
+    <p>{{ site.tagline }}</p>
+    {% if site.social.facebook or site.social.instagram or site.social.linkedin %}<div class="soc">
+      {% if site.social.facebook %}<a href="{{ site.social.facebook }}" target="_blank" rel="noopener">Facebook</a>{% endif %}
+      {% if site.social.instagram %}<a href="{{ site.social.instagram }}" target="_blank" rel="noopener">Instagram</a>{% endif %}
+      {% if site.social.linkedin %}<a href="{{ site.social.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
+    </div>{% endif %}
+  </div>
+  <div class="fcol"><h4>Our Services</h4>
+    {% for c in cats[:5] %}<a href="#popular" data-cat="{{ c.id }}" data-label="{{ c.name }}">{{ c.name }} Tests</a>{% endfor %}</div>
+  <div class="fcol"><h4>For Customers</h4>
+    <a href="#popular">Popular Tests</a>
+    <a href="#packages">Health Packages</a>
+    <a href="#" data-book="">Request an Appointment</a>
+    <a href="#appointment">Contact Us</a>
+    {% if site.report_url %}<a href="{{ site.report_url }}" target="_blank" rel="noopener">Download Reports</a>{% endif %}</div>
+  <div class="fcol"><h4>Opening Hours</h4>
+    <p>Monday – Sunday<br>{{ site.hours }}</p>
+    <h4 class="mt">Need help? Book a visit</h4>
+    <a href="tel:{{ site.phone_tel }}">{{ site.phone_display }}</a>
+    <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+    <p>{{ site.address }}</p></div>
+</div>
+<div class="legal"><div class="c">© <span id="yr">2025</span> {{ site.name }}. All rights reserved. Prices inclusive of lab sample collection; home collection is extra at ₹{{ site.home_fee }}. T&amp;C apply.</div></div>
+</footer>
+
+<div class="fabs">
+  <a class="fab wa" href="https://wa.me/{{ site.whatsapp }}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+  <a class="fab call" href="tel:{{ site.phone_tel }}" aria-label="Call us">📞</a>
+</div>
+
+<div id="modal" role="dialog" aria-modal="true" aria-label="Book a test">
+  <div class="mbox"><button class="x" aria-label="Close">×</button>
+    <h3>Book a test</h3>{% include "_form.html" %}</div>
+</div>
+
+<script>window.TC={{ cfg|tojson }};</script>
+<script src="{{ root }}static/app.js"></script>
+</body>
+</html>

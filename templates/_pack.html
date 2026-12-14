@@ -1,0 +1,9 @@
+<article class="pack rv{{ ' best' if p.best }}">
+  {% if p.best %}<span class="badge">Best value</span>{% endif %}
+  <div class="pi">{{ p.icon }}</div>
+  <h3>{{ p.name }}</h3><p class="for">{{ p.for }}</p>
+  <div class="pp">{{ p.price|inr }} <s>{{ p.worth|inr }}</s></div>
+  <span class="save">You save {{ p.save|inr }}</span>
+  <ul class="check">{% for t in p.tests %}<li>{{ t.name }}</li>{% endfor %}</ul>
+  <button class="btn" data-book="{{ p.name }}">Book this package</button>
+</article>

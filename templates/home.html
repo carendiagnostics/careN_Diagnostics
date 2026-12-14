@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block splash %}
+<div id="splash" role="dialog" aria-label="Welcome to {{ site.name }}">
+  <img class="sp-logo" src="{{ root }}static/img/logo-white.png" alt="" width="380" height="118">
+  <h1 class="sr">{{ site.name }}</h1><p>{{ site.tagline }}</p>
+  <div class="chips"><span>Open daily {{ site.hours_short }}</span><span>Home collection +₹{{ site.home_fee }}</span><span>Reports in {{ site.report_time }}</span></div>
+  <small>Tap anywhere to continue</small>
+</div>
+{% endblock %}
+{% block content %}
+<section class="hero"><div class="c hero-in">
+  <div class="hero-tx">
+    <span class="eyebrow">Redefining diagnostic care</span>
+    <h1>Accurate blood tests with <em>clear prices</em> and fast reports</h1>
+    <p>{{ site.name }} is a diagnostic lab on Baghpat Road, Meerut. Choose from everyday blood tests and health packages, visit the lab or ask for home sample collection.</p>
+    <div class="cta"><a class="btn" href="#popular">Explore tests</a><button class="btn ghost" data-book="">Book a test</button></div>
+    <ul class="ticks"><li>Accurate results</li><li>Reports in {{ site.report_time }}</li><li>Home collection ₹{{ site.home_fee }}</li></ul>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="orbwrap">
+      <div class="orb"><img src="{{ root }}static/img/mark-white.png" alt="" width="150" height="122"></div>
+      <span class="chip c1">✅ Accurate &amp; Reliable</span><span class="chip c2">⏱️ Reports in {{ site.report_time }}</span><span class="chip c3">🏠 Home collection</span>
+    </div>
+  </div>
+</div></section>
+
+<section class="stats"><div class="c stats-in">
+  <div><b class="num" data-to="13" data-suf="+">0</b><span>Common blood tests</span></div>
+  <div><b class="num" data-to="2">0</b><span>Health packages</span></div>
+  <div><b class="num" data-to="7">0</b><span>Days open every week</span></div>
+  <div><b class="num" data-to="{{ site.open_to - site.open_from }}">0</b><span>Hours open daily</span></div>
+</div></section>
+
+<section class="sec" id="categories"><div class="c">
+  <div class="head rv"><span class="eyebrow">What are you looking for?</span><h2>Test by category</h2></div>
+  <div class="cats">
+    {% for c in cats %}<button class="cat rv" data-cat="{{ c.id }}" data-label="{{ c.name }}"><span class="ci">{{ c.icon }}</span><h3>{{ c.name }}</h3></button>{% endfor %}
+    <a class="cat rv" href="#packages"><span class="ci">🧬</span><h3>Full Body</h3></a>
+  </div>
+</div></section>
+
+<section class="sec alt" id="popular"><div class="c">
+  <div class="head rv"><span class="eyebrow">Most requested</span><h2>Popular tests</h2></div>
+  <div class="fbar" id="fbar" hidden>Showing <b id="fname"></b> tests <button id="fclear" type="button">Show all tests ✕</button></div>
+  <div class="scroller">
+    <button class="sbtn prev" type="button" aria-label="Previous tests" disabled>‹</button>
+    <div class="cards" id="cards" tabindex="0" role="region" aria-label="Tests – scroll sideways">{% for t in tests %}{% include "_card.html" %}{% endfor %}</div>
+    <button class="sbtn next" type="button" aria-label="Next tests">›</button>
+  </div>
+  <p class="fine hint-s">Swipe or use the arrows to see all tests →</p>
+</div></section>
+
+<section class="sec alt" id="packages"><div class="c narrow">
+  <div class="head rv"><span class="eyebrow">Save more</span><h2>Health packages</h2></div>
+  <div class="pkgs">{% for p in packs %}{% include "_pack.html" %}{% endfor %}</div>
+</div></section>
+
+<section class="sec" id="about"><div class="c two">
+  <div class="rv"><span class="eyebrow">About us</span><h2>About {{ site.name }}</h2>
+    <p>We are a pathology laboratory in Meerut, built around three promises: accurate results, reliable service and honest, clearly listed prices.</p>
+    <p>Whether you need a routine blood test, a yearly health checkup or a follow-up for a long-term condition, our team handles your sample with care and gets your report to you within {{ site.report_time }}.</p></div>
+  <div class="card rv"><h3>Why {{ site.name }}?</h3>
+    <ul class="check"><li>Accurate, reliable results</li><li>Clear, published prices</li><li>Reports within {{ site.report_time }}</li><li>Home sample collection available</li><li>Open every day, {{ site.hours }}</li></ul></div>
+</div></section>
+
+{% include "_appointment.html" %}
+
+<section class="sec"><div class="c">
+  <div class="head rv"><span class="eyebrow">Our approach</span><h2>Why choose {{ site.name }}</h2></div>
+  <div class="why">
+    <div class="rv"><b>🎯 Accuracy first</b><p>Every report is built on careful sample handling and quality-checked processes.</p></div>
+    <div class="rv"><b>💬 Clear communication</b><p>Straightforward prices and plain-language guidance on how to prepare for each test.</p></div>
+    <div class="rv"><b>⏱️ Timely reports</b><p>Most reports are ready within {{ site.report_time }} so you can act without delay.</p></div>
+    <div class="rv"><b>🏠 Convenient options</b><p>Visit our Baghpat Road lab or ask for home collection for just ₹{{ site.home_fee }} extra.</p></div>
+  </div>
+</div></section>
+
+<section class="sec alt"><div class="c narrow prose rv">
+  <h2>How to choose a trusted diagnostic lab near you</h2>
+  <p>Your health decisions depend on your reports, so the lab you pick matters. Here is what to look for.</p>
+  <h3>Quality checks</h3><p>Ask how the lab checks its results and handles samples. Careful, consistent processes are what make reports dependable.</p>
+  <h3>Qualified people</h3><p>Trained technicians and pathologists make a real difference to sample handling and report accuracy.</p>
+  <h3>Modern equipment</h3><p>Well-maintained analysers give consistent, dependable results, from routine blood work to detailed profiles.</p>
+  <h3>Clear prices and timelines</h3><p>A good lab tells you the cost, preparation needed and report time before you book.</p>
+  <p>If you are in Meerut, {{ site.name }} is on Baghpat Road and open every day.</p>
+</div></section>
+{% endblock %}

@@ -1,0 +1,8 @@
+<article class="tcard rv" data-c="{{ t.cats|join(' ') }}">
+  <div class="ti{{ ' t' if t.text }}">{{ t.icon }}</div>
+  <h3>{{ t.name }}</h3>
+  {% if t.includes %}<p class="inc">{{ t.includes }}</p>{% endif %}
+  <p class="desc">{{ t.desc }}</p>
+  <ul class="meta"><li><b>Report:</b> {{ site.report_time }}</li><li><b>Pre-test:</b> {{ t.pre }}</li></ul>
+  <div class="crow"><button class="btn sm" data-book="{{ t.name }}">Book now</button></div>
+</article>
